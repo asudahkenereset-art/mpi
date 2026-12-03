@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKPD Interaktif – Persamaan Kuadrat</title>
+<style>
+:root{--navy:#17365d;--blue:#245a91;--pale:#eef4fb;--gold:#f2c14e;--ink:#203044;--green:#24734d;--red:#a33a3a}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(120deg,#17365d,#2c659c);color:white;padding:28px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{margin:0 0 6px;font-size:clamp(25px,4vw,36px)}header p{margin:4px 0}.meta{opacity:.9;font-size:14px}
+main{max-width:1050px;margin:20px auto;padding:0 16px 40px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+button,.tab{border:0;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700}
+button{background:var(--blue);color:white}button.secondary{background:#e5edf6;color:var(--navy)}button.gold{background:var(--gold);color:#352900}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}
+.tab{background:#dce6f1;color:var(--navy)}.tab.active{background:var(--navy);color:white}
+.panel{display:none;background:white;border-radius:14px;padding:22px;box-shadow:0 3px 14px #18385b12}.panel.active{display:block}
+h2{color:var(--navy);margin-top:0}h3{color:var(--blue);margin-bottom:7px}
+.note{background:var(--pale);border-left:4px solid var(--blue);padding:12px 14px;border-radius:7px;margin:12px 0}
+.task{border:1px solid #dce4ed;border-radius:10px;padding:14px;margin:12px 0}
+label{display:block;font-weight:600;margin:8px 0 4px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:10px;border:1px solid #bdcbd9;border-radius:7px;font:inherit;background:#fff}
+textarea{min-height:85px;resize:vertical}
+.feedback{margin-top:8px;font-weight:700}.good{color:var(--green)}.bad{color:var(--red)}
+.small{font-size:13px;color:#5d6b79}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.score{font-size:18px;font-weight:700;color:var(--navy);padding:10px;background:#f2f6fb;border-radius:8px}
+table{width:100%;border-collapse:collapse;margin:10px 0}th,td{border:1px solid #ccd7e2;padding:9px;text-align:left}th{background:#eaf1f8}
+.step{background:#fbfcfe;border:1px dashed #9fb2c7;padding:12px;border-radius:8px;margin:8px 0}
+footer{text-align:center;color:#657383;padding:22px;font-size:13px}
+@media print{body{background:white}.toolbar,.tabs,button{display:none!important}.panel{display:block!important;box-shadow:none;page-break-inside:avoid;margin-bottom:15px}.task{break-inside:avoid}header{background:#17365d!important;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="meta">SMA MUHAMMADIYAH 4 BENGKULU • MATEMATIKA • FASE E / KELAS X</div>
+<h1>LKPD Interaktif: Persamaan Kuadrat</h1>
+<p>Eksplorasi Aljabar dan Grafik: Menyelesaikan Persamaan Kuadrat secara Kontekstual</p>
+<div class="meta">2 Pertemuan • 4 JP (2 × 90 menit) • Model Problem Based Learning (PBL)</div>
+</div></header>
+<main>
+<div class="toolbar">
+<button onclick="window.print()" class="secondary">Cetak / Simpan PDF</button>
+<button onclick="resetAll()" class="secondary">Ulangi LKPD</button>
+<button onclick="showSummary()" class="gold">Lihat Ringkasan Hasil</button>
+</div>
+<div class="note"><b>Petunjuk penggunaan:</b> Isi identitas, ikuti tab secara berurutan, kerjakan soal, lalu tekan tombol <b>Periksa Jawaban</b>. LKPD ini dapat digunakan secara mandiri atau berkelompok. Untuk eksplorasi grafik parabola, buka GeoGebra melalui tautan pada Tab 2.</div>
+<div class="grid">
+<div><label>Nama murid</label><input id="nama" type="text" placeholder="Tuliskan nama lengkap"></div>
+<div><label>Kelas / Kelompok</label><input id="kelas" type="text" placeholder="Contoh: X / Kelompok 2"></div>
+<div><label>Tanggal</label><input id="tanggal" type="text" placeholder="Tanggal pengerjaan"></div>
+</div>
+<nav class="tabs">
+<button class="tab active" data-tab="t1">Tab 1 • Diagnostik</button>
+<button class="tab" data-tab="t2">Tab 2 • Eksplorasi</button>
+<button class="tab" data-tab="t3">Tab 3 • Kelompok</button>
+<button class="tab" data-tab="t4">Tab 4 • Latihan</button>
+<button class="tab" data-tab="t5">Tab 5 • Refleksi</button>
+</nav>
+
+<section id="t1" class="panel active">
+<h2>Tab 1 – Asesmen Diagnostik</h2>
+<p>Kerjakan tiga soal prasyarat berikut untuk mengetahui kesiapan belajar sebelum mempelajari persamaan kuadrat.</p>
+<div class="task">
+<b>1. Jabarkan bentuk perkalian berikut:</b> (x + 3)(x + 4)
+<input id="d1" type="text" placeholder="Bentuk aljabar hasil perkalian">
+<div id="fd1" class="feedback"></div>
+</div>
+<div class="task">
+<b>2. Faktorkan:</b> x² + 7x + 12
+<input id="d2" type="text" placeholder="Tuliskan dalam bentuk perkalian faktor">
+<div id="fd2" class="feedback"></div>
+</div>
+<div class="task">
+<b>3. Selesaikan persamaan linear:</b> 2x − 6 = 0
+<input id="d3" type="text" placeholder="Nilai x">
+<div id="fd3" class="feedback"></div>
+</div>
+<button onclick="checkDiagnostic()">Periksa Jawaban Diagnostik</button>
+<div id="diagScore" class="score" style="margin-top:12px">Skor diagnostik: belum diperiksa</div>
+<div class="note"><b>Petunjuk tindak lanjut:</b> Jika masih mengalami kesulitan, mintalah bantuan teman/guru untuk mengulang perkalian aljabar, pasangan faktor, dan persamaan linear sebelum melanjutkan.</div>
+</section>
+
+<section id="t2" class="panel">
+<h2>Tab 2 – Eksplorasi Konsep Persamaan Kuadrat</h2>
+<h3>A. Menemukan bentuk umum</h3>
+<p>Persamaan kuadrat satu variabel dapat ditulis dalam bentuk umum <b>ax² + bx + c = 0</b>, dengan <b>a ≠ 0</b>.</p>
+<div class="task">
+<p>Identifikasi koefisien a, b, dan c dari setiap persamaan berikut. Ingat: susun dahulu hingga ruas kanan sama dengan nol.</p>
+<table><tr><th>Persamaan</th><th>a</th><th>b</th><th>c</th></tr>
+<tr><td>x² − 5x + 6 = 0</td><td><input id="a1" type="text"></td><td><input id="b1" type="text"></td><td><input id="c1" type="text"></td></tr>
+<tr><td>x² − 9 = 0</td><td><input id="a2" type="text"></td><td><input id="b2" type="text"></td><td><input id="c2" type="text"></td></tr>
+<tr><td>3x² = 4x − 5</td><td><input id="a3" type="text"></td><td><input id="b3" type="text"></td><td><input id="c3" type="text"></td></tr></table>
+<button onclick="checkCoefficients()">Periksa Koefisien</button><div id="coefFeedback" class="feedback"></div>
+</div>
+<h3>B. Sifat perkalian nol</h3>
+<div class="note">Jika p × q = 0, maka sekurang-kurangnya salah satu faktor bernilai nol: p = 0 atau q = 0. Contoh: (x + 2)(x + 3) = 0, sehingga x = −2 atau x = −3.</div>
+<div class="task">
+<b>Lengkapi pemikiranmu:</b>
+<p>(x − 4)(x + 1) = 0, maka faktor pertama menghasilkan x = <input id="zero1" type="text" style="width:90px;display:inline"> dan faktor kedua menghasilkan x = <input id="zero2" type="text" style="width:90px;display:inline">.</p>
+<button onclick="checkZero()">Periksa</button><div id="zeroFeedback" class="feedback"></div>
+</div>
+<h3>C. Mengamati grafik parabola</h3>
+<p>Gunakan simulator grafik untuk menggeser parameter a, b, dan c. Amati bagaimana grafik berubah dan di mana grafik memotong sumbu-x.</p>
+<div class="note"><b>Tautan eksplorasi:</b> <a href="https://www.geogebra.org/search/parabola%20quadratic%20function" target="_blank" rel="noopener">Buka pencarian simulator parabola GeoGebra</a>. Amati hubungan akar persamaan dengan titik potong grafik terhadap sumbu-x.</div>
+<label>Apa hubungan akar-akar persamaan kuadrat dengan titik potong grafik terhadap sumbu-x?</label>
+<textarea id="grafikRef" placeholder="Tuliskan hasil pengamatanmu..."></textarea>
+<label>Mengapa persamaan kuadrat harus memiliki a ≠ 0?</label>
+<textarea id="aRef" placeholder="Tuliskan penjelasanmu..."></textarea>
+</section>
+
+<section id="t3" class="panel">
+<h2>Tab 3 – Penyelidikan Kelompok Berdiferensiasi</h2>
+<p>Bentuk kelompok beranggotakan 3–4 murid. Tentukan peran: pencatat, penghitung, pemeriksa substitusi, dan juru bicara. Pilih jalur sesuai arahan guru/hasil diagnostik.</p>
+<label>Pilih jalur tantangan</label>
+<select id="jalur" onchange="showPath()"><option value="A">Jalur A – Dasar (scaffolding)</option><option value="B" selected>Jalur B – Menengah</option><option value="C">Jalur C – Tantangan</option></select>
+<div id="pathA" class="task" style="display:none">
+<h3>Jalur A – Dasar</h3>
+<p>Tentukan dua bilangan bulat positif berurutan yang hasil kalinya 56. Model yang diberikan: x² + x − 56 = 0.</p>
+<div class="step">Panduan: cari dua bilangan yang hasil kalinya −56 dan jumlahnya 1. Susun faktor, lalu gunakan sifat perkalian nol.</div>
+<label>Faktorisasi</label><input id="A_factor" type="text" placeholder="Contoh format: (x ...)(x ...) = 0">
+<label>Akar-akar persamaan</label><input id="A_roots" type="text">
+<label>Dua bilangan positif berurutan</label><input id="A_context" type="text">
+<button onclick="reveal('A_hint')">Tampilkan petunjuk</button><div id="A_hint" class="feedback"></div>
+</div>
+<div id="pathB" class="task">
+<h3>Jalur B – Menengah</h3>
+<p>Kebun Pak Rudi memiliki luas 40 m². Panjang kebun 3 meter lebih dari lebarnya. Misalkan lebar = x meter.</p>
+<div class="step">Model: x(x + 3) = 40, sehingga x² + 3x − 40 = 0.</div>
+<label>Faktorisasi persamaan</label><input id="B_factor" type="text" placeholder="Tuliskan bentuk faktor">
+<label>Akar-akar persamaan</label><input id="B_roots" type="text" placeholder="Tuliskan kedua akar">
+<label>Lebar dan panjang kebun yang memenuhi konteks</label><input id="B_context" type="text">
+<label>Pembuktian: substitusikan akar yang memenuhi ke persamaan asal</label><textarea id="B_sub" placeholder="Tunjukkan bahwa x² + 3x − 40 = 0 ..."></textarea>
+<button onclick="reveal('B_hint')">Tampilkan petunjuk</button><div id="B_hint" class="feedback"></div>
+</div>
+<div id="pathC" class="task" style="display:none">
+<h3>Jalur C – Tantangan</h3>
+<p>Sebuah bingkai foto dimodelkan dengan persamaan x² − 2x − 24 = 0. Tentukan nilai x dengan faktorisasi, lalu validasi akar melalui simulator grafik.</p>
+<label>Faktorisasi</label><input id="C_factor" type="text">
+<label>Akar-akar</label><input id="C_roots" type="text">
+<label>Bagaimana grafik membantu memvalidasi akar?</label><textarea id="C_valid" placeholder="Jelaskan hubungan akar dan titik potong sumbu-x..."></textarea>
+<label>Tulis satu kalimat interpretasi sesuai konteks bingkai foto</label><textarea id="C_context"></textarea>
+<button onclick="reveal('C_hint')">Tampilkan petunjuk</button><div id="C_hint" class="feedback"></div>
+</div>
+<div class="note"><b>Diskusi dan presentasi:</b> Siapkan langkah penyelesaian untuk ditampilkan pada PID. Kelompok lain memberikan “Dua Bintang dan Satu Harapan”: dua hal yang sudah baik dan satu saran perbaikan.</div>
+<label>Dua bintang (apresiasi)</label><textarea id="stars"></textarea>
+<label>Satu harapan (saran membangun)</label><textarea id="wish"></textarea>
+</section>
+
+<section id="t4" class="panel">
+<h2>Tab 4 – Latihan Mandiri dan Umpan Balik</h2>
+<p>Kerjakan secara mandiri. Tuliskan hasil faktorisasi dan akar-akar. Pemeriksaan otomatis menerima bentuk jawaban yang disederhanakan; gunakan petunjuk jika belum tepat.</p>
+<div class="task">
+<b>1. Faktorkan x² + 7x + 12 = 0.</b>
+<label>Bentuk faktor</label><input id="l1f" type="text">
+<label>Akar-akar (pisahkan dengan koma)</label><input id="l1r" type="text">
+<div id="l1fb" class="feedback"></div>
+</div>
+<div class="task">
+<b>2. Faktorkan x² − x − 12 = 0.</b>
+<label>Bentuk faktor</label><input id="l2f" type="text">
+<label>Akar-akar (pisahkan dengan koma)</label><input id="l2r" type="text">
+<div id="l2fb" class="feedback"></div>
+</div>
+<div class="task">
+<b>3. Faktorkan 2x² + 7x + 3 = 0.</b>
+<label>Bentuk faktor</label><input id="l3f" type="text">
+<label>Akar-akar (pisahkan dengan koma)</label><input id="l3r" type="text">
+<div id="l3fb" class="feedback"></div>
+</div>
+<div class="task">
+<b>4. Faktorkan 3x² + 10x + 8 = 0.</b>
+<label>Bentuk faktor</label><input id="l4f" type="text">
+<label>Akar-akar (pisahkan dengan koma)</label><input id="l4r" type="text">
+<div id="l4fb" class="feedback"></div>
+</div>
+<button onclick="checkPractice()">Periksa Semua Latihan</button>
+<div id="practiceScore" class="score" style="margin-top:12px">Skor latihan: belum diperiksa</div>
+<div class="note"><b>Ingat pembuktian:</b> akar yang diperoleh perlu disubstitusikan ke persamaan asal. Akar benar akan membuat nilai ruas kiri sama dengan nol.</div>
+</section>
+
+<section id="t5" class="panel">
+<h2>Tab 5 – Refleksi dan Penilaian Diri</h2>
+<h3>A. Refleksi metakognitif</h3>
+<label>1. Satu hal penting yang sudah saya pahami hari ini adalah …</label><textarea id="ref1"></textarea>
+<label>2. Bagian yang masih membingungkan bagi saya adalah …</label><textarea id="ref2"></textarea>
+<label>3. Strategi yang membantu saya belajar adalah …</label><textarea id="ref3"></textarea>
+<label>4. Bagaimana saya memastikan akar persamaan kuadrat benar?</label><textarea id="ref4"></textarea>
+<h3>B. Penilaian diri KKTP</h3>
+<p>Pilih tingkat capaian yang paling sesuai dengan kemampuanmu saat ini.</p>
+<div class="task">
+<table><tr><th>Kriteria</th><th>Baru Berkembang</th><th>Layak</th><th>Cakap</th><th>Mahir</th></tr>
+<tr><td>Mengidentifikasi a, b, c</td><td><input type="radio" name="k1" value="1"></td><td><input type="radio" name="k1" value="2"></td><td><input type="radio" name="k1" value="3"></td><td><input type="radio" name="k1" value="4"></td></tr>
+<tr><td>Menentukan akar dengan faktorisasi</td><td><input type="radio" name="k2" value="1"></td><td><input type="radio" name="k2" value="2"></td><td><input type="radio" name="k2" value="3"></td><td><input type="radio" name="k2" value="4"></td></tr>
+<tr><td>Memeriksa akar dengan substitusi</td><td><input type="radio" name="k3" value="1"></td><td><input type="radio" name="k3" value="2"></td><td><input type="radio" name="k3" value="3"></td><td><input type="radio" name="k3" value="4"></td></tr>
+<tr><td>Memodelkan masalah kontekstual</td><td><input type="radio" name="k4" value="1"></td><td><input type="radio" name="k4" value="2"></td><td><input type="radio" name="k4" value="3"></td><td><input type="radio" name="k4" value="4"></td></tr></table>
+<button onclick="checkSelf()">Hitung Penilaian Diri</button><div id="selfFeedback" class="feedback"></div>
+</div>
+<h3>C. Tindak lanjut</h3>
+<div class="note"><b>Remedial:</b> Ulangi kartu faktor bertahap mulai dari persamaan a = 1 dengan koefisien positif, kemudian koefisien negatif dan a ≠ 1. Kerjakan bersama teman/guru.<br><b>Pengayaan:</b> Rancang soal cerita dari persamaan kuadrat, validasi grafiknya melalui GeoGebra/PhET, atau bantu teman sebagai tutor sebaya.</div>
+<p class="small">Setelah selesai, simpan atau cetak LKPD sebagai PDF dan unggah laporan sesuai arahan guru melalui Google Classroom.</p>
+</section>
+<footer>LKPD disusun mengacu pada RPP Persamaan Kuadrat Terintegrasi PID • Rosi Rahmi, S.Pd.</footer>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active')}));
+function norm(s){return (s||'').toLowerCase().replace(/\s+/g,'').replace(/[()]/g,'').replace(/−/g,'-').replace(/\*/g,'').replace(/²/g,'2').replace(/\^2/g,'2')}
+function mark(id,ok,msg){let e=document.getElementById(id);e.textContent=(ok?'✓ ':'✗ ')+msg;e.className='feedback '+(ok?'good':'bad')}
+function checkDiagnostic(){
+ let vals=[norm(document.getElementById('d1').value),norm(document.getElementById('d2').value),norm(document.getElementById('d3').value)];
+ let ok=[['x2+7x+12','x^2+7x+12'].includes(vals[0]),['(x+3)(x+4)','x+3x+4','x2+7x+12'].includes(vals[1]),['3','x=3'].includes(vals[2])];
+ mark('fd1',ok[0],ok[0]?'Tepat: x² + 7x + 12.':'Periksa kembali perkalian distributif.');
+ mark('fd2',ok[1],ok[1]?'Tepat: (x + 3)(x + 4).':'Cari dua bilangan dengan hasil kali 12 dan jumlah 7.');
+ mark('fd3',ok[2],ok[2]?'Tepat: x = 3.':'Pindahkan 6, lalu bagi kedua ruas dengan 2.');
+ document.getElementById('diagScore').textContent='Skor diagnostik: '+ok.filter(Boolean).length+'/3 benar.';
+}
+function checkCoefficients(){
+ let expected=['1','-5','6','1','0','-9','3','-4','5'],ids=['a1','b1','c1','a2','b2','c2','a3','b3','c3'];
+ let n=0;ids.forEach((id,i)=>{let ok=norm(document.getElementById(id).value)===expected[i];if(ok)n++});
+ document.getElementById('coefFeedback').textContent='Hasil: '+n+'/9 komponen benar. Kunci: (1, −5, 6), (1, 0, −9), (3, −4, 5).';
+ document.getElementById('coefFeedback').className='feedback '+(n===9?'good':'bad');
+}
+function checkZero(){let a=norm(document.getElementById('zero1').value),b=norm(document.getElementById('zero2').value);let ok=(a==='4'||a==='x=4')&&(b==='-1'||b==='x=-1');mark('zeroFeedback',ok,ok?'Benar: x = 4 atau x = −1.':'Perhatikan setiap faktor disamakan dengan nol.')}
+function showPath(){['A','B','C'].forEach(x=>document.getElementById('path'+x).style.display=document.getElementById('jalur').value===x?'block':'none')}
+function reveal(id){let hints={A_hint:'Petunjuk: (x + 8)(x − 7) = 0. Akar x = −8 atau 7; dua bilangan positif berurutan adalah 7 dan 8.',B_hint:'Petunjuk: (x + 8)(x − 5) = 0. Lebar yang masuk akal adalah 5 m dan panjang 8 m.',C_hint:'Petunjuk: (x − 6)(x + 4) = 0. Akar: 6 dan −4. Grafik memotong sumbu-x pada x = 6 dan x = −4.'};document.getElementById(id).textContent=hints[id]}
+function checkPractice(){
+ let answers=[
+  {f:['x+3x+4','(x+3)(x+4)'],r:['-3, -4','-4, -3','-3,-4','-4,-3']},
+  {f:['x-4x+3','(x-4)(x+3)'],r:['4, -3','-3, 4','4,-3','-3,4']},
+  {f:['2x+1x+3','(2x+1)(x+3)'],r:['-1/2, -3','-3, -1/2','-0.5, -3','-3, -0.5','-1/2,-3','-3,-1/2']},
+  {f:['3x+4x+2','(3x+4)(x+2)'],r:['-4/3, -2','-2, -4/3','-1.333333, -2','-2, -1.333333','-4/3,-2','-2,-4/3']}
+ ];
+ let score=0;
+ answers.forEach((a,i)=>{let f=norm(document.getElementById('l'+(i+1)+'f').value),r=norm(document.getElementById('l'+(i+1)+'r').value).replace(/;/g,',');let fok=a.f.map(norm).includes(f),rok=a.r.map(norm).includes(r);let ok=fok&&rok;if(ok)score++;mark('l'+(i+1)+'fb',ok,ok?'Benar. Faktorisasi dan akar sesuai.':'Belum tepat. Periksa kembali pasangan faktor dan tanda akar.')});
+ document.getElementById('practiceScore').textContent='Skor latihan: '+score+'/4 soal benar.';
+}
+function checkSelf(){let vals=[1,2,3,4].map(i=>document.querySelector('input[name="k'+i+'"]:checked'));if(vals.some(v=>!v)){document.getElementById('selfFeedback').textContent='Lengkapi penilaian pada keempat kriteria terlebih dahulu.';return}let n=vals.filter(v=>v.value==='3'||v.value==='4').length;document.getElementById('selfFeedback').textContent='Kamu menilai '+n+' dari 4 kriteria berada pada tingkat Cakap/Mahir. RPP menetapkan ketercapaian apabila minimal 3 dari 4 KKTP mencapai predikat Cakap.'}
+function showSummary(){let name=document.getElementById('nama').value||'Murid';let diag=document.getElementById('diagScore').textContent;let prac=document.getElementById('practiceScore').textContent;alert('Ringkasan LKPD\\nNama: '+name+'\\n'+diag+'\\n'+prac+'\\nPastikan refleksi dan penilaian diri juga telah diisi sebelum dikumpulkan.')}
+function resetAll(){if(confirm('Hapus seluruh jawaban dan mulai kembali?')){document.querySelectorAll('input[type=text],input[type=number],textarea').forEach(x=>x.value='');document.querySelectorAll('input[type=radio]').forEach(x=>x.checked=false);document.querySelectorAll('.feedback').forEach(x=>{x.textContent='';x.className='feedback'});document.getElementById('diagScore').textContent='Skor diagnostik: belum diperiksa';document.getElementById('practiceScore').textContent='Skor latihan: belum diperiksa';}}
+</script>
+</body></html>
